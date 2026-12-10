@@ -36,7 +36,7 @@ export type RecoverySessionStatus =
   | "failed"
   | "expired";
 
-export interface ItemRecord {
+export type ItemRecord = {
   id: string;
   user_id: string;
   kind: ItemKind;
@@ -51,9 +51,9 @@ export interface ItemRecord {
   preview_image_path: string | null;
   status: ItemStatus;
   created_at: string;
-}
+};
 
-export interface PublicGalleryItem {
+export type PublicGalleryItem = {
   id: string;
   kind: ItemKind;
   title: string;
@@ -67,9 +67,9 @@ export interface PublicGalleryItem {
   preview_image_path: string | null;
   status: ItemStatus;
   created_at: string;
-}
+};
 
-export interface ItemPrivateDetailsRecord {
+export type ItemPrivateDetailsRecord = {
   item_id: string;
   original_image_path: string | null;
   private_identifying_details: Json;
@@ -77,9 +77,9 @@ export interface ItemPrivateDetailsRecord {
   contact_name: string;
   contact_email: string;
   created_at: string;
-}
+};
 
-export interface MatchRecord {
+export type MatchRecord = {
   id: string;
   lost_item_id: string;
   found_item_id: string;
@@ -89,7 +89,7 @@ export interface MatchRecord {
   matching_reasons: Json;
   status: MatchStatus;
   created_at: string;
-}
+};
 
 export interface VerificationQuestion {
   id: string;
@@ -97,7 +97,7 @@ export interface VerificationQuestion {
   hint?: string;
 }
 
-export interface VerificationSessionRecord {
+export type VerificationSessionRecord = {
   id: string;
   match_id: string;
   claimant_id: string;
@@ -107,9 +107,9 @@ export interface VerificationSessionRecord {
   status: VerificationSessionStatus;
   expires_at: string;
   created_at: string;
-}
+};
 
-export interface AgentTraceRecord {
+export type AgentTraceRecord = {
   id: string;
   item_id: string | null;
   match_id: string | null;
@@ -117,9 +117,9 @@ export interface AgentTraceRecord {
   message: string;
   status: AgentTraceStatus;
   created_at: string;
-}
+};
 
-export interface RecoverySessionRecord {
+export type RecoverySessionRecord = {
   id: string;
   match_id: string;
   pin_hash: string;
@@ -129,14 +129,14 @@ export interface RecoverySessionRecord {
   status: RecoverySessionStatus;
   expires_at: string;
   created_at: string;
-}
+};
 
 export interface UploadedItemImages {
   originalPath: string;
   previewPath: string;
 }
 
-export interface Database {
+export type Database = {
   public: {
     Tables: {
       items: {

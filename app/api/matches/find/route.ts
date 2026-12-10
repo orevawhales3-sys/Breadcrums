@@ -47,9 +47,10 @@ function toSafeVisionAnalysis(raw: Json | null | undefined): ForensicVisionResul
     return null;
   }
 
+  const vision: ForensicVisionResult = raw;
   // Strip distinct_marks so private verification evidence is never passed to the matcher.
   return {
-    ...raw,
+    ...vision,
     distinct_marks: [],
   };
 }
